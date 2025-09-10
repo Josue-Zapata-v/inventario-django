@@ -1,0 +1,46 @@
+{% extends 'productos/base.html' %}
+{% block content %}
+<h1>Productos</h1>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-auto">
+    <input type="text" name="q" placeholder="Buscar..." value="{{ q }}" class="form-control">
+  </div>
+  <div class="col-auto">
+    <select name="proveedor" class="form-select">
+      <option value="">-- Filtrar por proveedor --</option>
+      {% for p in proveedores %}
+        <option value="{{ p.id }}" {% if p.id|stringformat:'s' == proveedor_id %}selected{% endif %}>{{ p.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary">Buscar</button>
+    <a class="btn btn-secondary" href="{% url 'productos:producto_list' %}">Limpiar</a>
+  </div>
+</form>
+
+<a class="btn btn-success mb-3" href="{% url 'productos:producto_create' %}">Crear Producto</a>
+
+<table class="table table-striped">
+  <thead>
+    <tr><th>Nombre</th><th>Precio</th><th>Stock</th><th>Proveedor</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for prod in productos %}
+    <tr>
+      <td>{{ prod.nombre }}</td>
+      <td>{{ prod.precio }}</td>
+      <td>{{ prod.stock }}</td>
+      <td>{{ prod.proveedor.nombre }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{% url 'productos:producto_edit' prod.id %}">Editar</a>
+        <a class="btn btn-sm btn-danger" href="{% url 'productos:producto_delete' prod.id %}">Eliminar</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No hay productos.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

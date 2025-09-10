@@ -1,0 +1,10 @@
+{% extends 'productos/base.html' %}
+{% block content %}
+<h1>Eliminar Proveedor</h1>
+<p>¿Seguro que deseas eliminar <strong>{{ proveedor.nombre }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Sí, eliminar</button>
+  <a class="btn btn-secondary" href="{% url 'productos:proveedor_list' %}">Cancelar</a>
+</form>
+{% endblock %}

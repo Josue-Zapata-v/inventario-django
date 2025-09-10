@@ -1,0 +1,22 @@
+{% extends 'productos/base.html' %}
+{% block content %}
+<h1>Proveedores</h1>
+<a class="btn btn-success mb-3" href="{% url 'productos:proveedor_create' %}">Crear Proveedor</a>
+<table class="table table-striped">
+  <thead><tr><th>Nombre</th><th>Ciudad</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for prov in proveedores %}
+    <tr>
+      <td>{{ prov.nombre }}</td>
+      <td>{{ prov.ciudad }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{% url 'productos:proveedor_edit' prov.id %}">Editar</a>
+        <a class="btn btn-sm btn-danger" href="{% url 'productos:proveedor_delete' prov.id %}">Eliminar</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No hay proveedores.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

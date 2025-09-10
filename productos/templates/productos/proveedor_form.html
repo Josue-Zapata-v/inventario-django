@@ -1,0 +1,10 @@
+{% extends 'productos/base.html' %}
+{% block content %}
+<h1>{% if crear %}Crear Proveedor{% else %}Editar Proveedor{% endif %}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="{% url 'productos:proveedor_list' %}">Cancelar</a>
+</form>
+{% endblock %}
